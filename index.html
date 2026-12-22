@@ -54,7 +54,7 @@ section{padding:3.5rem 0}
 .card:hover,.card:focus-within{transform:rotate(0) translateY(-3px)}
 .card::before{content:"";position:absolute;top:-7px;left:50%;width:52px;height:15px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,210,62,.75);border-left:2px dashed rgba(18,49,74,.18);border-right:2px dashed rgba(18,49,74,.18);z-index:3}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover,.card:focus-within{transform:rotate(-1deg)}}
-.card .foto{aspect-ratio:16/10;object-fit:cover;object-position:center 32%;width:100%;border-radius:3px;display:block}
+.card .foto{aspect-ratio:16/10;height:auto;max-height:190px;object-fit:cover;object-position:center 32%;width:100%;border-radius:3px;display:block}
 .card .genero{position:absolute;top:.65rem;left:.65rem;z-index:2;font-size:.55rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:rgba(229,111,0,.92);border-radius:4px;padding:.14rem .38rem;transform:rotate(-2deg)}
 .card .corpo{padding:.55rem .45rem .65rem;display:flex;flex-direction:column;gap:.28rem;flex:1}
 .card h3{font-size:.92rem;line-height:1.15;text-transform:uppercase}
@@ -141,7 +141,7 @@ footer p{margin:.5rem auto 0;max-width:52ch;font-size:.94rem}
 
     <div class="grade">
       <article class="card">
-        <img class="foto" src="assets/torre-infinita.jpg" alt="Torre Infinita: blocos coloridos empilhados contra o céu" loading="lazy" width="540" height="960">
+        <img class="foto" src="assets/torre-infinita.jpg" alt="Torre Infinita: blocos coloridos empilhados contra o céu" loading="lazy">
         <div class="corpo">
           <span class="genero">Empilhar · Um toque</span>
           <h3>Torre Infinita</h3>
@@ -151,7 +151,7 @@ footer p{margin:.5rem auto 0;max-width:52ch;font-size:.94rem}
       </article>
 
       <article class="card">
-        <img class="foto" src="assets/merge-de-frutas.jpg" alt="Merge de Frutas: frutas fofas empilhadas dentro de uma caixa" loading="lazy" width="540" height="960">
+        <img class="foto" src="assets/merge-de-frutas.jpg" alt="Merge de Frutas: frutas fofas empilhadas dentro de uma caixa" loading="lazy">
         <div class="corpo">
           <span class="genero">Fusão · Física</span>
           <h3>Merge de Frutas</h3>
@@ -161,7 +161,7 @@ footer p{margin:.5rem auto 0;max-width:52ch;font-size:.94rem}
       </article>
 
       <article class="card">
-        <img class="foto" src="assets/blocos-de-encaixe.jpg" alt="Blocos de Encaixe: grade 8 por 8 com peças coloridas" loading="lazy" width="540" height="960">
+        <img class="foto" src="assets/blocos-de-encaixe.jpg" alt="Blocos de Encaixe: grade 8 por 8 com peças coloridas" loading="lazy">
         <div class="corpo">
           <span class="genero">Puzzle · Grade 8x8</span>
           <h3>Blocos de Encaixe</h3>
@@ -171,7 +171,7 @@ footer p{margin:.5rem auto 0;max-width:52ch;font-size:.94rem}
       </article>
 
       <article class="card">
-        <img class="foto" src="assets/sobrevivente-de-ondas.jpg" alt="Sobrevivente de Ondas: herói cercado de inimigos em um campo verde" loading="lazy" width="540" height="960">
+        <img class="foto" src="assets/sobrevivente-de-ondas.jpg" alt="Sobrevivente de Ondas: herói cercado de inimigos em um campo verde" loading="lazy">
         <div class="corpo">
           <span class="genero">Sobrevivência · Ondas</span>
           <h3>Sobrevivente de Ondas</h3>
@@ -181,7 +181,7 @@ footer p{margin:.5rem auto 0;max-width:52ch;font-size:.94rem}
       </article>
 
       <article class="card">
-        <img class="foto" src="assets/defesa-merge.jpg" alt="Defesa Merge: torres defendendo um castelo de ondas de inimigos" loading="lazy" width="540" height="960">
+        <img class="foto" src="assets/defesa-merge.jpg" alt="Defesa Merge: torres defendendo um castelo de ondas de inimigos" loading="lazy">
         <div class="corpo">
           <span class="genero">Defesa · Fusão de torres</span>
           <h3>Defesa Merge</h3>
@@ -190,7 +190,7 @@ footer p{margin:.5rem auto 0;max-width:52ch;font-size:.94rem}
         </div>
       </article>
       <article class="card">
-        <img class="foto" src="assets/corredor-de-faixas.jpg" alt="Corredor de Faixas: pista em perspectiva com três faixas e obstáculos" loading="lazy" width="540" height="960">
+        <img class="foto" src="assets/corredor-de-faixas.jpg" alt="Corredor de Faixas: pista em perspectiva com três faixas e obstáculos" loading="lazy">
         <div class="corpo">
           <span class="genero">Corrida · Desvio</span>
           <h3>Corredor de Faixas</h3>
@@ -199,7 +199,7 @@ footer p{margin:.5rem auto 0;max-width:52ch;font-size:.94rem}
         </div>
       </article>
       <article class="card">
-        <img class="foto" src="assets/cliqueiro-idle.jpg" alt="Cliqueiro Idle: lojinha de comida com geradores e moedas" loading="lazy" width="540" height="960">
+        <img class="foto" src="assets/cliqueiro-idle.jpg" alt="Cliqueiro Idle: lojinha de comida com geradores e moedas" loading="lazy">
         <div class="corpo">
           <span class="genero">Idle · Negócio</span>
           <h3>Cliqueiro Idle</h3>
@@ -208,7 +208,7 @@ footer p{margin:.5rem auto 0;max-width:52ch;font-size:.94rem}
         </div>
       </article>
       <article class="card">
-        <img class="foto" src="assets/ritmo-de-toque.jpg" alt="Ritmo de Toque: notas caindo em quatro faixas no tempo da música" loading="lazy" width="540" height="960">
+        <img class="foto" src="assets/ritmo-de-toque.jpg" alt="Ritmo de Toque: notas caindo em quatro faixas no tempo da música" loading="lazy">
         <div class="corpo">
           <span class="genero">Ritmo</span>
           <h3>Ritmo de Toque</h3>
@@ -217,7 +217,7 @@ footer p{margin:.5rem auto 0;max-width:52ch;font-size:.94rem}
         </div>
       </article>
       <article class="card">
-        <img class="foto" src="assets/cobra-arena.jpg" alt="Cobra Arena: cobras disputando orbes numa ilha flutuante" loading="lazy" width="540" height="960">
+        <img class="foto" src="assets/cobra-arena.jpg" alt="Cobra Arena: cobras disputando orbes numa ilha flutuante" loading="lazy">
         <div class="corpo">
           <span class="genero">Arena</span>
           <h3>Cobra Arena</h3>
@@ -226,7 +226,7 @@ footer p{margin:.5rem auto 0;max-width:52ch;font-size:.94rem}
         </div>
       </article>
       <article class="card">
-        <img class="foto" src="assets/pesca-de-colecao.jpg" alt="Pesca de Coleção: lago no céu com a mascote pescando" loading="lazy" width="540" height="960">
+        <img class="foto" src="assets/pesca-de-colecao.jpg" alt="Pesca de Coleção: lago no céu com a mascote pescando" loading="lazy">
         <div class="corpo">
           <span class="genero">Coleção</span>
           <h3>Pesca de Coleção</h3>
@@ -235,7 +235,7 @@ footer p{margin:.5rem auto 0;max-width:52ch;font-size:.94rem}
         </div>
       </article>
       <article class="card">
-        <img class="foto" src="assets/deriva-de-um-botao.jpg" alt="Deriva de Um Botão: pista sinuosa flutuando no céu" loading="lazy" width="540" height="960">
+        <img class="foto" src="assets/deriva-de-um-botao.jpg" alt="Deriva de Um Botão: pista sinuosa flutuando no céu" loading="lazy">
         <div class="corpo">
           <span class="genero">Deriva</span>
           <h3>Deriva de Um Botão</h3>
