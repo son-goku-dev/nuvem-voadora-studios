@@ -45,32 +45,29 @@ section{padding:3.5rem 0}
 .secao-titulo{font-size:clamp(1.6rem,5vw,2.4rem);text-transform:uppercase;text-align:center}
 .secao-sub{text-align:center;color:var(--tinta-suave);max-width:55ch;margin:.7rem auto 2.2rem;font-weight:600}
 
-/* Grade de jogos: 2 colunas já no celular, polaroid compacta */
-.grade{display:grid;gap:1.1rem .9rem;grid-template-columns:repeat(2,1fr)}
-@media(min-width:900px){.grade{grid-template-columns:repeat(3,1fr);gap:1.6rem 1.3rem}}
+/* Grade de jogos: compacta, 2 colunas no celular, thumb paisagem */
+.grade{display:grid;gap:.85rem .8rem;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.grade{grid-template-columns:repeat(3,1fr);gap:1.4rem 1.2rem}}
 @media(min-width:1200px){.grade{grid-template-columns:repeat(4,1fr)}}
-.card{position:relative;background:var(--branco);border-radius:6px;box-shadow:0 10px 20px rgba(18,49,74,.18);display:flex;flex-direction:column;padding:.45rem .45rem 0;transform:rotate(-1.1deg);transition:transform .18s ease}
-.card:nth-child(even){transform:rotate(1deg)}
-.card:hover,.card:focus-within{transform:rotate(0) translateY(-4px)}
-.card::before{content:"";position:absolute;top:-10px;left:50%;width:64px;height:20px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,210,62,.75);border-left:2px dashed rgba(18,49,74,.18);border-right:2px dashed rgba(18,49,74,.18);z-index:2}
-@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover,.card:focus-within{transform:rotate(-1.1deg)}}
-.card .foto{aspect-ratio:3/4;object-fit:cover;object-position:center 30%;width:100%;border-radius:3px;display:block}
-.card .corpo{padding:.75rem .55rem .95rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
-.card h3{font-size:.98rem;line-height:1.15;text-transform:uppercase}
-.card .genero{align-self:flex-start;font-size:.6rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--laranja-escuro);border:2px solid var(--laranja);border-radius:4px;padding:.08rem .35rem;transform:rotate(-2deg)}
-.card p{margin:0;color:var(--tinta-suave);font-size:.82rem;line-height:1.4}
-.card .como{display:none}
-.card .como strong{color:var(--tinta)}
-.card .botao{margin-top:auto;align-self:stretch;text-align:center;padding:.55rem .8rem;font-size:.9rem}
+.card{position:relative;background:var(--branco);border-radius:6px;box-shadow:0 8px 16px rgba(18,49,74,.16);display:flex;flex-direction:column;padding:.35rem .35rem 0;transform:rotate(-1deg);transition:transform .18s ease}
+.card:nth-child(even){transform:rotate(.9deg)}
+.card:hover,.card:focus-within{transform:rotate(0) translateY(-3px)}
+.card::before{content:"";position:absolute;top:-7px;left:50%;width:52px;height:15px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,210,62,.75);border-left:2px dashed rgba(18,49,74,.18);border-right:2px dashed rgba(18,49,74,.18);z-index:3}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover,.card:focus-within{transform:rotate(-1deg)}}
+.card .foto{aspect-ratio:16/10;object-fit:cover;object-position:center 32%;width:100%;border-radius:3px;display:block}
+.card .genero{position:absolute;top:.65rem;left:.65rem;z-index:2;font-size:.55rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:rgba(229,111,0,.92);border-radius:4px;padding:.14rem .38rem;transform:rotate(-2deg)}
+.card .corpo{padding:.55rem .45rem .65rem;display:flex;flex-direction:column;gap:.28rem;flex:1}
+.card h3{font-size:.92rem;line-height:1.15;text-transform:uppercase}
+.card p{margin:0;color:var(--tinta-suave);font-size:.8rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .botao{margin-top:auto;align-self:stretch;text-align:center;padding:.48rem .7rem;font-size:.88rem;box-shadow:0 4px 0 var(--laranja-escuro)}
 @media(min-width:640px){
-.card{padding:.6rem .6rem 0}
-.card::before{width:90px;height:24px;top:-12px}
-.card .corpo{padding:1rem .9rem 1.2rem;gap:.5rem}
-.card h3{font-size:1.15rem}
-.card .genero{font-size:.7rem;padding:.1rem .45rem}
-.card p{font-size:.92rem}
-.card .como{display:block;font-size:.88rem}
-.card .botao{align-self:flex-start;padding:.7rem 1.4rem}
+.card{padding:.5rem .5rem 0}
+.card::before{width:72px;height:19px;top:-9px}
+.card .genero{font-size:.62rem;top:.85rem;left:.85rem}
+.card .corpo{padding:.7rem .65rem .85rem;gap:.35rem}
+.card h3{font-size:1.05rem}
+.card p{font-size:.88rem}
+.card .botao{padding:.6rem 1rem}
 }
 
 /* Manifesto */
@@ -148,8 +145,7 @@ footer p{margin:.5rem auto 0;max-width:52ch;font-size:.94rem}
         <div class="corpo">
           <span class="genero">Empilhar · Um toque</span>
           <h3>Torre Infinita</h3>
-          <p>Um toque, infinitas revanches. Empilhe blocos o mais alto que conseguir enquanto o céu muda de dia para noite estrelada.</p>
-          <p class="como"><strong>Como joga:</strong> toque para soltar cada bloco. Encaixe perfeito aumenta o combo e recupera largura.</p>
+          <p>Empilhe blocos com um toque e suba até a noite estrelada.</p>
           <a class="botao" href="https://son-goku-dev.github.io/torre-infinita/">Jogar</a>
         </div>
       </article>
@@ -159,8 +155,7 @@ footer p{margin:.5rem auto 0;max-width:52ch;font-size:.94rem}
         <div class="corpo">
           <span class="genero">Fusão · Física</span>
           <h3>Merge de Frutas</h3>
-          <p>Solte frutas, funda as iguais e forme a melancia gigante. Dez frutas para evoluir, combos em cadeia e uma linha de perigo que não perdoa.</p>
-          <p class="como"><strong>Como joga:</strong> arraste para mirar, solte para cair. Duas frutas iguais viram a próxima da evolução.</p>
+          <p>Funda frutas iguais até formar a melancia gigante.</p>
           <a class="botao" href="https://son-goku-dev.github.io/merge-de-frutas/">Jogar</a>
         </div>
       </article>
@@ -170,8 +165,7 @@ footer p{margin:.5rem auto 0;max-width:52ch;font-size:.94rem}
         <div class="corpo">
           <span class="genero">Puzzle · Grade 8x8</span>
           <h3>Blocos de Encaixe</h3>
-          <p>Complete linhas e colunas para limpar o tabuleiro. Limpezas seguidas viram combo, e voltar a limpar depois de uma seca rende bônus.</p>
-          <p class="como"><strong>Como joga:</strong> arraste uma das três peças da bandeja para a grade. Sem pressa, só estratégia.</p>
+          <p>Complete linhas e colunas na grade 8x8.</p>
           <a class="botao" href="https://son-goku-dev.github.io/blocos-de-encaixe/">Jogar</a>
         </div>
       </article>
@@ -181,8 +175,7 @@ footer p{margin:.5rem auto 0;max-width:52ch;font-size:.94rem}
         <div class="corpo">
           <span class="genero">Sobrevivência · Ondas</span>
           <h3>Sobrevivente de Ondas</h3>
-          <p>Sobreviva às ondas, colete gemas e monte sua build. Chefe a cada cinco ondas e uma escolha de melhoria a cada nível.</p>
-          <p class="como"><strong>Como joga:</strong> arraste em qualquer lugar para mover. A varinha atira sozinha no inimigo mais próximo.</p>
+          <p>Sobreviva às ondas e monte sua build.</p>
           <a class="botao" href="https://son-goku-dev.github.io/sobrevivente-de-ondas/">Jogar</a>
         </div>
       </article>
@@ -192,8 +185,7 @@ footer p{margin:.5rem auto 0;max-width:52ch;font-size:.94rem}
         <div class="corpo">
           <span class="genero">Defesa · Fusão de torres</span>
           <h3>Defesa Merge</h3>
-          <p>Compre torres, funda as iguais e proteja o castelo das ondas. Flecha, canhão em área e gelo que desacelera o caminho.</p>
-          <p class="como"><strong>Como joga:</strong> arraste uma torre sobre outra igual para evoluir até o nível 5. Chefe a cada cinco ondas.</p>
+          <p>Funda torres iguais e proteja o castelo.</p>
           <a class="botao" href="https://son-goku-dev.github.io/defesa-merge/">Jogar</a>
         </div>
       </article>
