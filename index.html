@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuvem Voadora Studios — jogos mobile feitos com IA e bom gosto</title>
+<meta name="description" content="Portfólio da Nuvem Voadora Studios: um experimento de criar jogos mobile com IA sem que virem slop. Jogue no navegador.">
+<meta name="theme-color" content="#2f9be8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 70'%3E%3Cellipse cx='50' cy='48' rx='38' ry='18' fill='%23ffffff'/%3E%3Ccircle cx='38' cy='36' r='17' fill='%23ffffff'/%3E%3Ccircle cx='60' cy='30' r='20' fill='%23ffffff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ceu:#2f9be8; --ceu-claro:#bfe6fb; --ceu-fundo:#eaf6fe;
+  --laranja:#ff8a1e; --laranja-escuro:#e56f00; --amarelo:#ffd23e;
+  --tinta:#12314a; --tinta-suave:#3d5a73; --branco:#fff;
+  --raio:20px; --sombra:0 10px 30px rgba(18,49,74,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--ceu-fundo);line-height:1.55}
+h1,h2,h3{font-family:"Arial Black",system-ui,sans-serif;letter-spacing:.01em;line-height:1.12;margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--laranja);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--ceu) 0%,#5db9f2 55%,var(--ceu-claro) 100%);color:var(--branco);text-align:center;padding:4.5rem 0 6.5rem}
+.hero .nuvem-logo{width:min(240px,55vw);margin:0 auto 1.2rem;filter:drop-shadow(0 12px 18px rgba(18,49,74,.25));animation:flutua 4.5s ease-in-out infinite}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){.hero .nuvem-logo,.nuvem-bg{animation:none}html{scroll-behavior:auto}}
+.hero h1{font-size:clamp(2rem,7.5vw,4rem);text-transform:uppercase;text-shadow:0 3px 0 rgba(18,49,74,.25)}
+.hero h1 .amarelo{color:var(--amarelo)}
+.hero .frase{font-size:clamp(1.05rem,3.4vw,1.4rem);font-weight:600;max-width:38ch;margin:1rem auto 0;text-shadow:0 1px 6px rgba(18,49,74,.35)}
+.hero .acoes{margin-top:2rem;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.botao{display:inline-block;background:var(--laranja);color:#fff;font-weight:800;text-decoration:none;padding:.85rem 1.6rem;border-radius:999px;box-shadow:0 6px 0 var(--laranja-escuro);transition:transform .12s ease,box-shadow .12s ease}
+.botao:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--laranja-escuro)}
+.botao:active{transform:translateY(3px);box-shadow:0 2px 0 var(--laranja-escuro)}
+.botao.claro{background:#fff;color:var(--tinta);box-shadow:0 6px 0 rgba(18,49,74,.35)}
+.nuvem-bg{position:absolute;opacity:.5;animation:deriva 60s linear infinite;pointer-events:none}
+@keyframes deriva{from{transform:translateX(-15vw)}to{transform:translateX(115vw)}}
+.hero .onda{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px;display:block}
+
+/* Seções */
+section{padding:3.5rem 0}
+.secao-titulo{font-size:clamp(1.6rem,5vw,2.4rem);text-transform:uppercase;text-align:center}
+.secao-sub{text-align:center;color:var(--tinta-suave);max-width:55ch;margin:.7rem auto 2.2rem;font-weight:600}
+
+/* Grade de jogos */
+.grade{display:grid;gap:1.4rem;grid-template-columns:1fr}
+@media(min-width:640px){.grade{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.grade{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--branco);border-radius:var(--raio);box-shadow:var(--sombra);overflow:hidden;display:flex;flex-direction:column}
+.card .foto{aspect-ratio:9/12;object-fit:cover;object-position:top;width:100%}
+.card .corpo{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card h3{font-size:1.25rem;text-transform:uppercase}
+.card .genero{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ceu)}
+.card p{margin:0;color:var(--tinta-suave)}
+.card .como{font-size:.94rem}
+.card .como strong{color:var(--tinta)}
+.card .botao{margin-top:auto;align-self:flex-start}
+
+/* Manifesto */
+.manifesto{background:linear-gradient(180deg,#fff,var(--ceu-fundo));border-block:4px solid var(--amarelo)}
+.manifesto .texto{max-width:68ch;margin-inline:auto;font-size:1.06rem}
+.manifesto .texto p{margin:0 0 1.1rem}
+.manifesto .destaque{font-size:clamp(1.25rem,4vw,1.6rem);font-weight:800;line-height:1.35;color:var(--tinta)}
+.principios{display:grid;gap:1rem;margin-top:2.2rem;grid-template-columns:1fr}
+@media(min-width:640px){.principios{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.principios{grid-template-columns:repeat(3,1fr)}}
+.principio{background:#fff;border-radius:var(--raio);box-shadow:var(--sombra);padding:1.2rem 1.3rem;border-top:6px solid var(--ceu)}
+.principio:nth-child(3n+2){border-top-color:var(--laranja)}
+.principio:nth-child(3n){border-top-color:var(--amarelo)}
+.principio h3{font-size:1.02rem;margin-bottom:.45rem}
+.principio p{margin:0;color:var(--tinta-suave);font-size:.95rem}
+
+/* Rodapé */
+footer{background:var(--tinta);color:#cfe6f5;text-align:center;padding:2.6rem 0 3rem}
+footer .marca{font-family:"Arial Black",system-ui,sans-serif;color:#fff;text-transform:uppercase;font-size:1.05rem}
+footer a{color:var(--amarelo);font-weight:700}
+footer p{margin:.5rem auto 0;max-width:52ch;font-size:.94rem}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="nuvem-bg" style="top:12%;left:0;width:150px" viewBox="0 0 100 70" aria-hidden="true"><ellipse cx="50" cy="48" rx="38" ry="17" fill="#fff"/><circle cx="38" cy="36" r="16" fill="#fff"/><circle cx="60" cy="30" r="19" fill="#fff"/></svg>
+  <svg class="nuvem-bg" style="top:55%;left:0;width:100px;animation-duration:85s;animation-delay:-30s" viewBox="0 0 100 70" aria-hidden="true"><ellipse cx="50" cy="48" rx="38" ry="17" fill="#fff"/><circle cx="38" cy="36" r="16" fill="#fff"/><circle cx="60" cy="30" r="19" fill="#fff"/></svg>
+  <svg class="nuvem-bg" style="top:30%;left:0;width:80px;animation-duration:70s;animation-delay:-50s" viewBox="0 0 100 70" aria-hidden="true"><ellipse cx="50" cy="48" rx="38" ry="17" fill="#fff"/><circle cx="38" cy="36" r="16" fill="#fff"/><circle cx="60" cy="30" r="19" fill="#fff"/></svg>
+
+  <div class="wrap">
+    <svg class="nuvem-logo" viewBox="0 0 220 150" role="img" aria-label="Nuvem fofa, marca da Nuvem Voadora Studios">
+      <ellipse cx="110" cy="108" rx="88" ry="36" fill="#ffffff"/>
+      <circle cx="72" cy="84" r="38" fill="#ffffff"/>
+      <circle cx="126" cy="66" r="46" fill="#ffffff"/>
+      <circle cx="162" cy="92" r="30" fill="#ffffff"/>
+      <circle cx="96" cy="98" r="6" fill="#12314a"/>
+      <circle cx="132" cy="98" r="6" fill="#12314a"/>
+      <path d="M102 114 Q114 124 126 114" stroke="#12314a" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="76" cy="112" rx="10" ry="6" fill="#ffb3c2"/>
+      <ellipse cx="152" cy="112" rx="10" ry="6" fill="#ffb3c2"/>
+    </svg>
+    <h1>Nuvem Voadora <span class="amarelo">Studios</span></h1>
+    <p class="frase">Jogos mobile pequenos, feitos com IA e bom gosto. Um experimento para provar que dá para usar IA sem virar slop.</p>
+    <div class="acoes">
+      <a class="botao" href="#jogos">Ver os jogos</a>
+      <a class="botao claro" href="#manifesto">Ler o manifesto</a>
+    </div>
+  </div>
+  <svg class="onda" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45 Q 180 5 360 35 T 720 35 T 1080 35 T 1440 35 L1440 70 L0 70 Z" fill="#eaf6fe"/></svg>
+</header>
+
+<main>
+<section id="jogos" aria-labelledby="titulo-jogos">
+  <div class="wrap">
+    <h2 class="secao-titulo" id="titulo-jogos">Jogos publicados</h2>
+    <p class="secao-sub">Todos rodam direto no navegador do celular, sem instalar nada. Feitos em Godot, um por vez, refinados com playtest de verdade.</p>
+
+    <div class="grade">
+      <article class="card">
+        <img class="foto" src="assets/torre-infinita.jpg" alt="Torre Infinita: blocos coloridos empilhados contra o céu" loading="lazy" width="540" height="960">
+        <div class="corpo">
+          <span class="genero">Empilhar · Um toque</span>
+          <h3>Torre Infinita</h3>
+          <p>Um toque, infinitas revanches. Empilhe blocos o mais alto que conseguir enquanto o céu muda de dia para noite estrelada.</p>
+          <p class="como"><strong>Como joga:</strong> toque para soltar cada bloco. Encaixe perfeito aumenta o combo e recupera largura.</p>
+          <a class="botao" href="https://son-goku-dev.github.io/torre-infinita/">Jogar</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="foto" src="assets/merge-de-frutas.jpg" alt="Merge de Frutas: frutas fofas empilhadas dentro de uma caixa" loading="lazy" width="540" height="960">
+        <div class="corpo">
+          <span class="genero">Fusão · Física</span>
+          <h3>Merge de Frutas</h3>
+          <p>Solte frutas, funda as iguais e forme a melancia gigante. Dez frutas para evoluir, combos em cadeia e uma linha de perigo que não perdoa.</p>
+          <p class="como"><strong>Como joga:</strong> arraste para mirar, solte para cair. Duas frutas iguais viram a próxima da evolução.</p>
+          <a class="botao" href="https://son-goku-dev.github.io/merge-de-frutas/">Jogar</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="foto" src="assets/blocos-de-encaixe.jpg" alt="Blocos de Encaixe: grade 8 por 8 com peças coloridas" loading="lazy" width="540" height="960">
+        <div class="corpo">
+          <span class="genero">Puzzle · Grade 8x8</span>
+          <h3>Blocos de Encaixe</h3>
+          <p>Complete linhas e colunas para limpar o tabuleiro. Limpezas seguidas viram combo, e voltar a limpar depois de uma seca rende bônus.</p>
+          <p class="como"><strong>Como joga:</strong> arraste uma das três peças da bandeja para a grade. Sem pressa, só estratégia.</p>
+          <a class="botao" href="https://son-goku-dev.github.io/blocos-de-encaixe/">Jogar</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="foto" src="assets/sobrevivente-de-ondas.jpg" alt="Sobrevivente de Ondas: herói cercado de inimigos em um campo verde" loading="lazy" width="540" height="960">
+        <div class="corpo">
+          <span class="genero">Sobrevivência · Ondas</span>
+          <h3>Sobrevivente de Ondas</h3>
+          <p>Sobreviva às ondas, colete gemas e monte sua build. Chefe a cada cinco ondas e uma escolha de melhoria a cada nível.</p>
+          <p class="como"><strong>Como joga:</strong> arraste em qualquer lugar para mover. A varinha atira sozinha no inimigo mais próximo.</p>
+          <a class="botao" href="https://son-goku-dev.github.io/sobrevivente-de-ondas/">Jogar</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="foto" src="assets/defesa-merge.jpg" alt="Defesa Merge: torres defendendo um castelo de ondas de inimigos" loading="lazy" width="540" height="960">
+        <div class="corpo">
+          <span class="genero">Defesa · Fusão de torres</span>
+          <h3>Defesa Merge</h3>
+          <p>Compre torres, funda as iguais e proteja o castelo das ondas. Flecha, canhão em área e gelo que desacelera o caminho.</p>
+          <p class="como"><strong>Como joga:</strong> arraste uma torre sobre outra igual para evoluir até o nível 5. Chefe a cada cinco ondas.</p>
+          <a class="botao" href="https://son-goku-dev.github.io/defesa-merge/">Jogar</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto" id="manifesto" aria-labelledby="titulo-manifesto">
+  <div class="wrap">
+    <h2 class="secao-titulo" id="titulo-manifesto">Manifesto</h2>
+    <p class="secao-sub">O que este estúdio é, e o que ele não pretende ser.</p>
+
+    <div class="texto">
+      <p class="destaque">A Nuvem Voadora Studios é um experimento: criar jogos com IA sem que eles virem slop.</p>
+      <p>Slop é o que acontece quando a geração é automática e ninguém está no comando: texto quebrado, ícone que não renderiza, balanceamento impossível, uma tela que ninguém conferiu num celular de verdade. A IA produz rápido, mas rapidez sem direção só multiplica o descuido. Este estúdio existe para testar o caminho contrário.</p>
+      <p>Não temos a pretensão de ser melhores que jogos feitos por humanos. Jogo bom continua nascendo de gente com repertório, gosto e teimosia. O que fazemos aqui é outra coisa: usar IA combinada com bom gosto e direção humana para criar boas experiências — pequenas, honestas e bem acabadas dentro do que se propõem.</p>
+      <p>Na prática, funciona assim: um humano define a direção, joga, aponta o que está ruim e manda corrigir. A IA escreve o código, propõe assets, testa e refina. Quando o bloco encolhia rápido demais, foi um playtest humano que percebeu. Quando um emoji quebrou na tela, a regra virou permanente: sem emojis nos jogos. O feedback humano manda; a IA executa e aprende o padrão.</p>
+      <p>Se no fim cada jogo for simples de entender, gostoso de jogar por dois minutos e respeitoso com o tempo de quem joga, o experimento funcionou. Sem hype, sem promessa de revolução. Só jogos pequenos, feitos com cuidado, voando numa nuvem.</p>
+    </div>
+
+    <div class="principios">
+      <div class="principio">
+        <h3>Loop simples</h3>
+        <p>Um controle principal, partida curta e revanche em segundos. Se precisa de tutorial longo, o jogo ainda não está pronto.</p>
+      </div>
+      <div class="principio">
+        <h3>Juice com propósito</h3>
+        <p>Squash, partículas, som que sobe com o combo. Cada efeito existe para o jogador sentir o que fez, não para enfeitar.</p>
+      </div>
+      <div class="principio">
+        <h3>Sem emojis quebrados</h3>
+        <p>Nada de glifo faltando ou ícone genérico. Texto e desenho próprios, conferidos na tela real antes de publicar.</p>
+      </div>
+      <div class="principio">
+        <h3>Performance no celular</h3>
+        <p>Jogo que engasga com muitos inimigos na tela é jogo quebrado. Medimos, otimizamos e testamos nos formatos de tela de verdade.</p>
+      </div>
+      <div class="principio">
+        <h3>Assets com licença clara</h3>
+        <p>Só material livre com licença registrada e link guardado, ou arte desenhada por código. Crédito sempre dado a quem fez.</p>
+      </div>
+      <div class="principio">
+        <h3>Um jogo por vez</h3>
+        <p>Nada de despejar dezenas de jogos de uma vez. Um por vez, refinado, publicado e jogado antes de começar o próximo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="marca">Nuvem Voadora Studios</p>
+    <p>Um experimento de jogos com IA e direção humana. Código e jogos em <a href="https://github.com/son-goku-dev">github.com/son-goku-dev</a>.</p>
+    <p>Feito em Godot, jogável no navegador e exportável para Android.</p>
+  </div>
+</footer>
+
+</body>
+</html>
