@@ -45,23 +45,33 @@ section{padding:3.5rem 0}
 .secao-titulo{font-size:clamp(1.6rem,5vw,2.4rem);text-transform:uppercase;text-align:center}
 .secao-sub{text-align:center;color:var(--tinta-suave);max-width:55ch;margin:.7rem auto 2.2rem;font-weight:600}
 
-/* Grade de jogos */
-.grade{display:grid;gap:1.4rem;grid-template-columns:1fr}
-@media(min-width:640px){.grade{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1000px){.grade{grid-template-columns:repeat(3,1fr)}}
-.card{position:relative;background:var(--branco);border-radius:6px;box-shadow:0 14px 28px rgba(18,49,74,.20);display:flex;flex-direction:column;padding:.7rem .7rem 0;transform:rotate(-1.1deg);transition:transform .18s ease}
+/* Grade de jogos: 2 colunas já no celular, polaroid compacta */
+.grade{display:grid;gap:1.1rem .9rem;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.grade{grid-template-columns:repeat(3,1fr);gap:1.6rem 1.3rem}}
+@media(min-width:1200px){.grade{grid-template-columns:repeat(4,1fr)}}
+.card{position:relative;background:var(--branco);border-radius:6px;box-shadow:0 10px 20px rgba(18,49,74,.18);display:flex;flex-direction:column;padding:.45rem .45rem 0;transform:rotate(-1.1deg);transition:transform .18s ease}
 .card:nth-child(even){transform:rotate(1deg)}
 .card:hover,.card:focus-within{transform:rotate(0) translateY(-4px)}
-.card::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,210,62,.75);border-left:2px dashed rgba(18,49,74,.18);border-right:2px dashed rgba(18,49,74,.18);z-index:2}
+.card::before{content:"";position:absolute;top:-10px;left:50%;width:64px;height:20px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,210,62,.75);border-left:2px dashed rgba(18,49,74,.18);border-right:2px dashed rgba(18,49,74,.18);z-index:2}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover,.card:focus-within{transform:rotate(-1.1deg)}}
-.card .foto{aspect-ratio:9/12;object-fit:cover;object-position:top;width:100%;border-radius:3px}
-.card .corpo{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
-.card h3{font-size:1.25rem;text-transform:uppercase}
-.card .genero{align-self:flex-start;font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--laranja-escuro);border:2px solid var(--laranja);border-radius:4px;padding:.12rem .5rem;transform:rotate(-2deg)}
-.card p{margin:0;color:var(--tinta-suave)}
-.card .como{font-size:.94rem}
+.card .foto{aspect-ratio:3/4;object-fit:cover;object-position:center 30%;width:100%;border-radius:3px;display:block}
+.card .corpo{padding:.75rem .55rem .95rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.card h3{font-size:.98rem;line-height:1.15;text-transform:uppercase}
+.card .genero{align-self:flex-start;font-size:.6rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--laranja-escuro);border:2px solid var(--laranja);border-radius:4px;padding:.08rem .35rem;transform:rotate(-2deg)}
+.card p{margin:0;color:var(--tinta-suave);font-size:.82rem;line-height:1.4}
+.card .como{display:none}
 .card .como strong{color:var(--tinta)}
-.card .botao{margin-top:auto;align-self:flex-start}
+.card .botao{margin-top:auto;align-self:stretch;text-align:center;padding:.55rem .8rem;font-size:.9rem}
+@media(min-width:640px){
+.card{padding:.6rem .6rem 0}
+.card::before{width:90px;height:24px;top:-12px}
+.card .corpo{padding:1rem .9rem 1.2rem;gap:.5rem}
+.card h3{font-size:1.15rem}
+.card .genero{font-size:.7rem;padding:.1rem .45rem}
+.card p{font-size:.92rem}
+.card .como{display:block;font-size:.88rem}
+.card .botao{align-self:flex-start;padding:.7rem 1.4rem}
+}
 
 /* Manifesto */
 .manifesto{background:linear-gradient(180deg,#fff,var(--ceu-fundo));border-block:4px solid var(--amarelo)}
