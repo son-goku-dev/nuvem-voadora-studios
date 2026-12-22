@@ -49,11 +49,15 @@ section{padding:3.5rem 0}
 .grade{display:grid;gap:1.4rem;grid-template-columns:1fr}
 @media(min-width:640px){.grade{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1000px){.grade{grid-template-columns:repeat(3,1fr)}}
-.card{background:var(--branco);border-radius:var(--raio);box-shadow:var(--sombra);overflow:hidden;display:flex;flex-direction:column}
-.card .foto{aspect-ratio:9/12;object-fit:cover;object-position:top;width:100%}
+.card{position:relative;background:var(--branco);border-radius:6px;box-shadow:0 14px 28px rgba(18,49,74,.20);display:flex;flex-direction:column;padding:.7rem .7rem 0;transform:rotate(-1.1deg);transition:transform .18s ease}
+.card:nth-child(even){transform:rotate(1deg)}
+.card:hover,.card:focus-within{transform:rotate(0) translateY(-4px)}
+.card::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,210,62,.75);border-left:2px dashed rgba(18,49,74,.18);border-right:2px dashed rgba(18,49,74,.18);z-index:2}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover,.card:focus-within{transform:rotate(-1.1deg)}}
+.card .foto{aspect-ratio:9/12;object-fit:cover;object-position:top;width:100%;border-radius:3px}
 .card .corpo{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
 .card h3{font-size:1.25rem;text-transform:uppercase}
-.card .genero{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ceu)}
+.card .genero{align-self:flex-start;font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--laranja-escuro);border:2px solid var(--laranja);border-radius:4px;padding:.12rem .5rem;transform:rotate(-2deg)}
 .card p{margin:0;color:var(--tinta-suave)}
 .card .como{font-size:.94rem}
 .card .como strong{color:var(--tinta)}
@@ -64,14 +68,27 @@ section{padding:3.5rem 0}
 .manifesto .texto{max-width:68ch;margin-inline:auto;font-size:1.06rem}
 .manifesto .texto p{margin:0 0 1.1rem}
 .manifesto .destaque{font-size:clamp(1.25rem,4vw,1.6rem);font-weight:800;line-height:1.35;color:var(--tinta)}
-.principios{display:grid;gap:1rem;margin-top:2.2rem;grid-template-columns:1fr}
-@media(min-width:640px){.principios{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1000px){.principios{grid-template-columns:repeat(3,1fr)}}
-.principio{background:#fff;border-radius:var(--raio);box-shadow:var(--sombra);padding:1.2rem 1.3rem;border-top:6px solid var(--ceu)}
-.principio:nth-child(3n+2){border-top-color:var(--laranja)}
-.principio:nth-child(3n){border-top-color:var(--amarelo)}
-.principio h3{font-size:1.02rem;margin-bottom:.45rem}
-.principio p{margin:0;color:var(--tinta-suave);font-size:.95rem}
+/* Carrossel de princípios: sem card, sem bordinha — ícone da nuvem no centro */
+.carrossel{margin-top:2.6rem;position:relative}
+.carrossel-trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.carrossel-trilho::-webkit-scrollbar{display:none}
+.principio{flex:0 0 100%;scroll-snap-align:center;text-align:center;padding:0 1rem .5rem}
+.principio .icone{width:min(190px,52vw);margin:0 auto .4rem;filter:drop-shadow(0 10px 14px rgba(18,49,74,.18))}
+.principio h3{font-size:clamp(1.25rem,4.5vw,1.6rem);text-transform:uppercase;margin-bottom:.5rem}
+.principio p{margin:0 auto;color:var(--tinta-suave);font-size:1.02rem;max-width:42ch}
+.carrossel-seta{position:absolute;top:34%;width:52px;height:52px;border:0;border-radius:50%;background:#fff;color:var(--tinta);font-size:1.5rem;font-weight:900;cursor:pointer;box-shadow:0 6px 0 rgba(18,49,74,.28);display:none;align-items:center;justify-content:center;transition:transform .12s ease,box-shadow .12s ease;z-index:2}
+.carrossel-seta:hover{transform:translateY(-2px);box-shadow:0 8px 0 rgba(18,49,74,.28)}
+.carrossel-seta:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(18,49,74,.28)}
+.carrossel-seta.anterior{left:0}
+.carrossel-seta.proxima{right:0}
+@media(min-width:760px){.carrossel-seta{display:flex}.principio{padding-inline:4.5rem}}
+.carrossel-pontos{display:flex;gap:.55rem;justify-content:center;margin-top:1.6rem}
+.carrossel-pontos button{width:34px;height:22px;border:0;background:transparent;cursor:pointer;padding:0;opacity:.45;transition:opacity .15s ease,transform .15s ease}
+.carrossel-pontos button svg{width:100%;height:100%;display:block}
+.carrossel-pontos button[aria-current="true"]{opacity:1;transform:translateY(-3px) scale(1.15)}
+.carrossel-dica{text-align:center;color:var(--tinta-suave);font-size:.88rem;font-weight:700;margin-top:.7rem}
+@media(min-width:760px){.carrossel-dica{display:none}}
+@media (prefers-reduced-motion:reduce){.carrossel-trilho{scroll-behavior:auto}.carrossel-pontos button{transition:none}}
 
 /* Rodapé */
 footer{background:var(--tinta);color:#cfe6f5;text-align:center;padding:2.6rem 0 3rem}
@@ -187,31 +204,43 @@ footer p{margin:.5rem auto 0;max-width:52ch;font-size:.94rem}
       <p>Se você abrir um deles, entender em cinco segundos, jogar dois minutos e sair sem raiva do seu tempo perdido, funcionou. Sem hype, sem promessa de revolução. Só eu, uma IA e uma nuvem voadora.</p>
     </div>
 
-    <div class="principios">
-      <div class="principio">
+    <div class="carrossel" aria-roledescription="carrossel" aria-label="Princípios do estúdio">
+      <button class="carrossel-seta anterior" type="button" aria-label="Princípio anterior">&#8249;</button>
+      <div class="carrossel-trilho" id="trilho-principios" tabindex="0" aria-label="Princípios, arraste ou use as setas do teclado">
+      <article class="principio" id="principio-1" aria-roledescription="slide" aria-label="1 de 6: Loop simples">
+        <svg class="icone" viewBox="0 0 220 170" aria-hidden="true"><ellipse cx="110" cy="122" rx="88" ry="34" fill="#ffffff"/><circle cx="72" cy="98" r="37" fill="#ffffff"/><circle cx="126" cy="80" r="45" fill="#ffffff"/><circle cx="162" cy="104" r="29" fill="#ffffff"/><circle cx="98" cy="112" r="5.5" fill="#12314a"/><circle cx="128" cy="112" r="5.5" fill="#12314a"/><path d="M104 126 Q113 134 122 126" stroke="#12314a" stroke-width="4.5" fill="none" stroke-linecap="round"/><ellipse cx="80" cy="124" rx="9" ry="5" fill="#ffb3c2"/><ellipse cx="146" cy="124" rx="9" ry="5" fill="#ffb3c2"/><path d="M38 58 A82 62 0 0 1 168 34" stroke="#ff8a1e" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M150 18 L176 30 L152 50 Z" fill="#ff8a1e"/></svg>
         <h3>Loop simples</h3>
         <p>Um controle principal, partida curta e revanche em segundos. Se precisa de tutorial longo, o jogo ainda não está pronto.</p>
-      </div>
-      <div class="principio">
+      </article>
+      <article class="principio" id="principio-2" aria-roledescription="slide" aria-label="2 de 6: Juice com propósito">
+        <svg class="icone" viewBox="0 0 220 170" aria-hidden="true"><ellipse cx="110" cy="132" rx="96" ry="26" fill="#fff"/><circle cx="70" cy="112" r="30" fill="#fff"/><circle cx="128" cy="100" r="38" fill="#fff"/><circle cx="164" cy="118" r="24" fill="#fff"/><circle cx="98" cy="122" r="5.5" fill="#12314a"/><circle cx="128" cy="122" r="5.5" fill="#12314a"/><path d="M104 136 Q113 134 122 136" stroke="#12314a" stroke-width="4.5" fill="none" stroke-linecap="round"/><ellipse cx="80" cy="134" rx="9" ry="5" fill="#ffb3c2"/><ellipse cx="146" cy="134" rx="9" ry="5" fill="#ffb3c2"/><circle cx="34" cy="66" r="7" fill="#ffd23e"/><circle cx="62" cy="40" r="5" fill="#ff8a1e"/><circle cx="112" cy="30" r="6" fill="#2f9be8"/><circle cx="162" cy="42" r="5" fill="#ffd23e"/><circle cx="190" cy="72" r="7" fill="#ff8a1e"/><path d="M86 52 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 Z" fill="#ffd23e"/></svg>
         <h3>Juice com propósito</h3>
         <p>Squash, partículas, som que sobe com o combo. Cada efeito existe para o jogador sentir o que fez, não para enfeitar.</p>
-      </div>
-      <div class="principio">
+      </article>
+      <article class="principio" id="principio-3" aria-roledescription="slide" aria-label="3 de 6: Sem emojis quebrados">
+        <svg class="icone" viewBox="0 0 220 170" aria-hidden="true"><ellipse cx="110" cy="122" rx="88" ry="34" fill="#ffffff"/><circle cx="72" cy="98" r="37" fill="#ffffff"/><circle cx="126" cy="80" r="45" fill="#ffffff"/><circle cx="162" cy="104" r="29" fill="#ffffff"/><circle cx="98" cy="112" r="5.5" fill="#12314a"/><circle cx="128" cy="112" r="5.5" fill="#12314a"/><path d="M104 126 Q113 134 122 126" stroke="#12314a" stroke-width="4.5" fill="none" stroke-linecap="round"/><ellipse cx="80" cy="124" rx="9" ry="5" fill="#ffb3c2"/><ellipse cx="146" cy="124" rx="9" ry="5" fill="#ffb3c2"/><g transform="rotate(10 186 52)"><rect x="164" y="30" width="44" height="44" rx="6" fill="none" stroke="#12314a" stroke-width="5" stroke-dasharray="8 6"/><path d="M170 36 L202 68 M202 36 L170 68" stroke="#e5484d" stroke-width="7" stroke-linecap="round"/></g></svg>
         <h3>Sem emojis quebrados</h3>
         <p>Nada de glifo faltando ou ícone genérico. Texto e desenho próprios, conferidos na tela real antes de publicar.</p>
-      </div>
-      <div class="principio">
+      </article>
+      <article class="principio" id="principio-4" aria-roledescription="slide" aria-label="4 de 6: Performance no celular">
+        <svg class="icone" viewBox="0 0 220 170" aria-hidden="true"><path d="M8 74 H62 M2 102 H54 M14 130 H58" stroke="#2f9be8" stroke-width="9" stroke-linecap="round"/><ellipse cx="132" cy="122" rx="78" ry="33" fill="#fff"/><circle cx="102" cy="100" r="34" fill="#fff"/><circle cx="148" cy="84" r="42" fill="#fff"/><circle cx="180" cy="106" r="26" fill="#fff"/><circle cx="124" cy="112" r="5.5" fill="#12314a"/><circle cx="152" cy="112" r="5.5" fill="#12314a"/><path d="M130 128 Q138 135 148 127" stroke="#12314a" stroke-width="4.5" fill="none" stroke-linecap="round"/><ellipse cx="108" cy="124" rx="9" ry="5" fill="#ffb3c2"/></svg>
         <h3>Performance no celular</h3>
         <p>Jogo que engasga com muitos inimigos na tela é jogo quebrado. Medimos, otimizamos e testamos nos formatos de tela de verdade.</p>
-      </div>
-      <div class="principio">
+      </article>
+      <article class="principio" id="principio-5" aria-roledescription="slide" aria-label="5 de 6: Assets com licença clara">
+        <svg class="icone" viewBox="0 0 220 170" aria-hidden="true"><ellipse cx="110" cy="122" rx="88" ry="34" fill="#ffffff"/><circle cx="72" cy="98" r="37" fill="#ffffff"/><circle cx="126" cy="80" r="45" fill="#ffffff"/><circle cx="162" cy="104" r="29" fill="#ffffff"/><circle cx="98" cy="112" r="5.5" fill="#12314a"/><circle cx="128" cy="112" r="5.5" fill="#12314a"/><path d="M104 126 Q113 134 122 126" stroke="#12314a" stroke-width="4.5" fill="none" stroke-linecap="round"/><ellipse cx="80" cy="124" rx="9" ry="5" fill="#ffb3c2"/><ellipse cx="146" cy="124" rx="9" ry="5" fill="#ffb3c2"/><g transform="rotate(-12 182 118)"><path d="M156 92 h44 l14 14 v34 a8 8 0 0 1 -8 8 h-50 a8 8 0 0 1 -8 -8 Z" fill="#ffd23e"/><circle cx="164" cy="106" r="6" fill="#fff"/><path d="M164 128 l10 10 18 -20" stroke="#12314a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
         <h3>Assets com licença clara</h3>
         <p>Só material livre com licença registrada e link guardado, ou arte desenhada por código. Crédito sempre dado a quem fez.</p>
-      </div>
-      <div class="principio">
+      </article>
+      <article class="principio" id="principio-6" aria-roledescription="slide" aria-label="6 de 6: Um jogo por vez">
+        <svg class="icone" viewBox="0 0 220 170" aria-hidden="true"><g opacity=".45"><ellipse cx="42" cy="128" rx="34" ry="15" fill="#bfe6fb"/><circle cx="34" cy="116" r="16" fill="#bfe6fb"/><circle cx="54" cy="110" r="18" fill="#bfe6fb"/><ellipse cx="186" cy="128" rx="30" ry="14" fill="#bfe6fb"/><circle cx="178" cy="117" r="14" fill="#bfe6fb"/><circle cx="196" cy="112" r="16" fill="#bfe6fb"/></g><ellipse cx="112" cy="118" rx="80" ry="33" fill="#fff"/><circle cx="80" cy="96" r="35" fill="#fff"/><circle cx="130" cy="78" r="44" fill="#fff"/><circle cx="164" cy="102" r="27" fill="#fff"/><circle cx="98" cy="112" r="5.5" fill="#12314a"/><circle cx="128" cy="112" r="5.5" fill="#12314a"/><path d="M104 126 Q113 134 122 126" stroke="#12314a" stroke-width="4.5" fill="none" stroke-linecap="round"/><ellipse cx="80" cy="124" rx="9" ry="5" fill="#ffb3c2"/><ellipse cx="146" cy="124" rx="9" ry="5" fill="#ffb3c2"/></svg>
         <h3>Um jogo por vez</h3>
         <p>Nada de despejar dezenas de jogos de uma vez. Um por vez, refinado, publicado e jogado antes de começar o próximo.</p>
+      </article>
       </div>
+      <button class="carrossel-seta proxima" type="button" aria-label="Próximo princípio">&#8250;</button>
+      <div class="carrossel-pontos"><button type="button" data-alvo="0" aria-label="Ir para o princípio 1: Loop simples" aria-current="true"><svg viewBox="0 0 100 70" aria-hidden="true"><ellipse cx="50" cy="48" rx="38" ry="17" fill="#2f9be8"/><circle cx="38" cy="36" r="16" fill="#2f9be8"/><circle cx="60" cy="30" r="19" fill="#2f9be8"/></svg></button><button type="button" data-alvo="1" aria-label="Ir para o princípio 2: Juice com propósito" aria-current="false"><svg viewBox="0 0 100 70" aria-hidden="true"><ellipse cx="50" cy="48" rx="38" ry="17" fill="#2f9be8"/><circle cx="38" cy="36" r="16" fill="#2f9be8"/><circle cx="60" cy="30" r="19" fill="#2f9be8"/></svg></button><button type="button" data-alvo="2" aria-label="Ir para o princípio 3: Sem emojis quebrados" aria-current="false"><svg viewBox="0 0 100 70" aria-hidden="true"><ellipse cx="50" cy="48" rx="38" ry="17" fill="#2f9be8"/><circle cx="38" cy="36" r="16" fill="#2f9be8"/><circle cx="60" cy="30" r="19" fill="#2f9be8"/></svg></button><button type="button" data-alvo="3" aria-label="Ir para o princípio 4: Performance no celular" aria-current="false"><svg viewBox="0 0 100 70" aria-hidden="true"><ellipse cx="50" cy="48" rx="38" ry="17" fill="#2f9be8"/><circle cx="38" cy="36" r="16" fill="#2f9be8"/><circle cx="60" cy="30" r="19" fill="#2f9be8"/></svg></button><button type="button" data-alvo="4" aria-label="Ir para o princípio 5: Assets com licença clara" aria-current="false"><svg viewBox="0 0 100 70" aria-hidden="true"><ellipse cx="50" cy="48" rx="38" ry="17" fill="#2f9be8"/><circle cx="38" cy="36" r="16" fill="#2f9be8"/><circle cx="60" cy="30" r="19" fill="#2f9be8"/></svg></button><button type="button" data-alvo="5" aria-label="Ir para o princípio 6: Um jogo por vez" aria-current="false"><svg viewBox="0 0 100 70" aria-hidden="true"><ellipse cx="50" cy="48" rx="38" ry="17" fill="#2f9be8"/><circle cx="38" cy="36" r="16" fill="#2f9be8"/><circle cx="60" cy="30" r="19" fill="#2f9be8"/></svg></button></div>
+      <p class="carrossel-dica">Arraste para o lado</p>
     </div>
   </div>
 </section>
@@ -225,5 +254,24 @@ footer p{margin:.5rem auto 0;max-width:52ch;font-size:.94rem}
   </div>
 </footer>
 
+<script>
+(function(){
+  var trilho=document.getElementById('trilho-principios');
+  if(!trilho)return;
+  var slides=trilho.children, pontos=document.querySelectorAll('.carrossel-pontos button');
+  var suave=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function atual(){return Math.round(trilho.scrollLeft/trilho.clientWidth);}
+  function ir(i){i=Math.max(0,Math.min(slides.length-1,i));trilho.scrollTo({left:i*trilho.clientWidth,behavior:suave?'smooth':'auto'});}
+  function marcar(){var i=atual();pontos.forEach(function(b,j){b.setAttribute('aria-current',j===i?'true':'false');});}
+  trilho.addEventListener('scroll',function(){window.requestAnimationFrame(marcar);},{passive:true});
+  document.querySelector('.carrossel-seta.anterior').addEventListener('click',function(){ir(atual()-1);});
+  document.querySelector('.carrossel-seta.proxima').addEventListener('click',function(){ir(atual()+1);});
+  pontos.forEach(function(b){b.addEventListener('click',function(){ir(+b.dataset.alvo);});});
+  trilho.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){e.preventDefault();ir(atual()+1);}
+    if(e.key==='ArrowLeft'){e.preventDefault();ir(atual()-1);}
+  });
+})();
+</script>
 </body>
 </html>
